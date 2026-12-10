@@ -60,6 +60,12 @@
     .entry-title {
         font-family: KaTeX_Unicode,Times New Roman,游明朝体,YuMincho,游明朝,Yu Mincho,serif
     }
+
+    /* コピーした場合に区切り文字が入らない、半角スペース相当の区切りをクラスとして提供する */
+    .visual-space::before {
+        content: " ";
+        user-select: none;
+    }
 </style>
 
 <!-- KaTeX によるレンダリング -->
