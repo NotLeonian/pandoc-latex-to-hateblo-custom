@@ -22,10 +22,16 @@ if [ $# -eq 0 ]; then
   exit 1
 fi
 
+if [[ $(pandoc --help) == *--math-method* ]]; then
+  math_option=--math-method=mathjax
+else
+  math_option=--mathjax
+fi
+
 pandoc \
   -f latex \
   -t html5 \
-  --mathjax \
+  "$math_option" \
   --wrap=none \
   -F pandoc-crossref \
   --citeproc \
